@@ -63,20 +63,53 @@ test('trouble icons match issue regardless of order', () => {
   assert.deepEqual(chapter.cards[0].trouble.map(t=>t.icon),['💾','💡','🔋'])
 })
 
+const api = {
+  KB_API_TOKEN: 'dummy',
+  KB_PAGE_ID: '0'.repeat(26),
+  KB_API_ORIGIN: 'http://127.0.0.1:9'
+}
+
+test('API target comes from environment or overriding options', async () => {
+  const urls = []
+  const stub = async url => {
+    urls.push(url)
+    return Response.json({markdown:'body'})
+  }
+  const id = '7' + 'Z'.repeat(25)
+  await download(stub,api)
+  await download(stub,api,['--origin','http://127.0.0.1:8/','--page',id])
+  assert.deepEqual(urls,[
+    api.KB_API_ORIGIN + '/api/v1/pages/' + api.KB_PAGE_ID,
+    'http://127.0.0.1:8/api/v1/pages/' + id
+  ])
+})
+
+test('invalid targets are rejected before fetching', async () => {
+  const stub = () => assert.fail('unexpected fetch')
+  for (const id of ['0'.repeat(25),'0'.repeat(27),'8'.repeat(26), ...[...'ILOU/'].map(c=>'0'.repeat(25)+c)]) {
+    await assert.rejects(download(stub,{...api,KB_PAGE_ID:id}),/ULID/)
+  }
+  await assert.rejects(download(stub,api,['--origin','file:///']),/オリジン/)
+})
+
 test('CLI reports distinct errors with exit code 1', async t => {
   const cwd = await mkdtemp(tmpdir()+'/photo-guide-')
   t.after(() => rm(cwd,{recursive:true}))
   await mkdir(cwd+'/content')
   await writeFile(cwd+'/content/guide.json',live)
   await writeFile(cwd+'/empty.md','# 見出しのみ')
-  function failure(args, expected) {
+  function failure(args, expected, env = {}) {
     const result = spawnSync(process.execPath,[resolve('scripts/sync-knolba.mjs'),...args],{
-      cwd,env:{PATH:process.env.PATH},encoding:'utf8'
+      cwd,env:{PATH:process.env.PATH,...env},encoding:'utf8'
     })
     assert.equal(result.status,1)
     assert.match(result.stderr,expected)
   }
   failure([],/KB_API_TOKEN が設定されていません/)
+  failure([],/KB_PAGE_ID/,{KB_API_TOKEN:'dummy'})
+  failure(['--page',api.KB_PAGE_ID],/KB_API_ORIGIN/,{KB_API_TOKEN:'dummy'})
+  failure(['--page'],/引数が不正/,api)
+  failure(['--page','../invalid'],/ULID/,api)
   failure(['--from-file'],/引数が不正/)
   failure(['--from-file','empty.md'],/章が見つかりません/)
   failure(['--apply'],/下書きが空/)
@@ -88,8 +121,8 @@ test('API errors exclude response bodies, headers and underlying exceptions', as
     assert.equal(options.redirect,'error')
     return new Response('private response',{status:403})
   }
-  await assert.rejects(download(stub,'dummy'),{message:'Knolba の取得に失敗しました（HTTP 403）。'})
-  await assert.rejects(download(async()=>Response.json({data:{}}),'dummy'),/応答形式が想定外/)
-  await assert.rejects(download(async()=>new Response('invalid'),'dummy'),/JSON ではありません/)
-  await assert.rejects(download(async()=>{throw Error('private')},'dummy'),{message:'Knolba に接続できません。接続先とリダイレクトの有無を確認してください。'})
+  await assert.rejects(download(stub,api),{message:'Knolba の取得に失敗しました（HTTP 403）。'})
+  await assert.rejects(download(async()=>Response.json({data:{}}),api),/応答形式が想定外/)
+  await assert.rejects(download(async()=>new Response('invalid'),api),/JSON ではありません/)
+  await assert.rejects(download(async()=>{throw Error('private')},api),{message:'Knolba に接続できません。接続先とリダイレクトの有無を確認してください。'})
 })

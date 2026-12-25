@@ -78,12 +78,34 @@ export function warnings(markdown) {
     Array.from(line.matchAll(pattern), m => `${i+1}行 ${m.index+1}列 ${m[0]}`))
 }
 
-export async function download(request = fetch, token = process.env.KB_API_TOKEN) {
+export async function download(request = fetch, env = process.env, args = []) {
+  const options = new Map()
+  for (let i = 0; i < args.length; i += 2) {
+    const key = args[i]
+    const value = args[i + 1]
+    if (!['--page', '--origin'].includes(key) || options.has(key) || !value || value.startsWith('--')) {
+      throw new SyncError('引数が不正です。API 取得には --page <id> と --origin <origin>、ローカル処理には --from-file <Markdown> または --apply を指定してください。')
+    }
+    options.set(key, value)
+  }
+  const token = env.KB_API_TOKEN
+  const id = options.get('--page') ?? env.KB_PAGE_ID
+  const origin = options.get('--origin') ?? env.KB_API_ORIGIN
   if (!token) throw new SyncError('環境変数 KB_API_TOKEN が設定されていません。')
-  const origin = process.env.KB_API_ORIGIN || 'http://127.0.0.1:3001'
+  if (!id) throw new SyncError('KB_PAGE_ID または --page を指定してください。')
+  if (!/^[0-7][0-9A-HJKMNP-TV-Z]{25}$/i.test(id)) throw new SyncError('ページ ID は ULID 形式で指定してください。')
+  if (!origin) throw new SyncError('KB_API_ORIGIN または --origin を指定してください。')
+  let url
+  try {
+    url = new URL(origin)
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password ||
+        url.pathname !== '/' || url.search || url.hash) throw new Error()
+  } catch {
+    throw new SyncError('API のオリジンが不正です。')
+  }
   let response
   try {
-    response = await request(origin + '/api/v1/pages/<PAGE_ID>', {
+    response = await request(url.origin + '/api/v1/pages/' + id, {
       headers: { Authorization: 'Bearer ' + token }, redirect: 'error'
     })
   } catch {
@@ -135,10 +157,8 @@ async function main(args) {
     console.log('反映しました。sw.js の版を更新してください。')
     return
   }
-  if (args.length && !(args.length === 2 && args[0] === '--from-file' && !args[1].startsWith('--'))) {
-    throw new SyncError('引数が不正です。引数なし、--from-file <Markdown>、--apply のいずれかを指定してください。')
-  }
-  const md = args.length ? await read(args[1], 'Markdown') : checkSource(await download())
+  const fromFile = args.length === 2 && args[0] === '--from-file' && !args[1].startsWith('--')
+  const md = fromFile ? await read(args[1], 'Markdown') : checkSource(await download(fetch, process.env, args))
   await mkdir('.knolba-sync', { recursive: true })
   await writeFile('.knolba-sync/source.md', md)
   const hits = warnings(md)
