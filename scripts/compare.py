@@ -38,13 +38,25 @@ def subject_blur(image, blurred, outline):
 
 def example(theme, image):
     if theme == 'group':
-        # Inverse mapping: sample progressively narrower strips toward both edges.
-        x = np.linspace(-1, 1, image.width)
-        source = (1 + 1.08 * x - 0.21 * x**3) * (image.width - 1) / 2
-        left = source.astype(int)
-        weight = (source - left)[:, None]
+        # Ease the horizontal sampling rate from 1.07 to 0.43 near each edge.
+        w, h = image.size
+        x = np.linspace(-1, 1, w)
+        y = np.linspace(-1, 1, h)[:, None]
+        u = np.abs(x)
+        ramp = (np.maximum(u - 0.49, 0)**2 - np.maximum(u - 0.79, 0)**2) / 0.60
+        sx = 1.07 * x - 0.64 * np.sign(x) * ramp
+        sy = y * (1 - 0.08 * x**2)
+        # Inverse map with clamped bilinear sampling.
+        px = (sx.clip(-1, 1) + 1) * (w - 1) / 2
+        py = (sy.clip(-1, 1) + 1) * (h - 1) / 2
+        left = np.minimum(px.astype(int), w - 2)
+        top = np.minimum(py.astype(int), h - 2)
+        dx = (px - left)[:, None]
+        dy = (py - top)[:, :, None]
         pixels = np.asarray(image)
-        result = pixels[:, left] * (1 - weight) + pixels[:, left + 1] * weight
+        rows = pixels[:, left] * (1 - dx) + pixels[:, left + 1] * dx
+        cols = np.arange(w)
+        result = rows[top, cols] * (1 - dy) + rows[top + 1, cols] * dy
         return Image.fromarray(result.round().astype('uint8'))
     if theme == 'motion':
         # Trace the runner on the resized source, including the trailing shoe.
