@@ -37,6 +37,15 @@ def subject_blur(image, blurred, outline):
 
 
 def example(theme, image):
+    if theme == 'group':
+        # Inverse mapping: sample progressively narrower strips toward both edges.
+        x = np.linspace(-1, 1, image.width)
+        source = (1 + 1.08 * x - 0.21 * x**3) * (image.width - 1) / 2
+        left = source.astype(int)
+        weight = (source - left)[:, None]
+        pixels = np.asarray(image)
+        result = pixels[:, left] * (1 - weight) + pixels[:, left + 1] * weight
+        return Image.fromarray(result.round().astype('uint8'))
     if theme == 'motion':
         # Trace the runner on the resized source, including the trailing shoe.
         return subject_blur(image, streak(image), [
@@ -63,10 +72,10 @@ def example(theme, image):
 
 
 if __name__ == '__main__':
-    for theme in ('motion', 'shake', 'focus', 'noise', 'framing'):
+    for theme in ('motion', 'shake', 'focus', 'noise', 'framing', 'group'):
         base = original(theme + '-b')
         save(theme + '-b', base)
         save(theme + '-a', example(theme, base))
-    for theme in ('position', 'focal', 'height', 'posture', 'background', 'group'):
+    for theme in ('position', 'focal', 'height', 'posture', 'background'):
         for side in ('a', 'b'):
             save(f'{theme}-{side}', original(f'{theme}-{side}'))

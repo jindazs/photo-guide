@@ -49,7 +49,7 @@ TODO（未決定）
 
 ## 比較写真の再作成
 
-[制作記録](docs/image-prompts.md)に従い、生成した原画17枚を tmp/ に配置してリポジトリ直下で実行します。公開用の WebP 22枚を上書きします。原画が変わった場合は scripts/compare.py のマスクと切り抜き位置も調整してください。
+[制作記録](docs/image-prompts.md)に従い、生成した原画16枚を tmp/ に配置してリポジトリ直下で実行します。公開用の WebP 22枚を上書きします。原画が変わった場合は scripts/compare.py のマスクと切り抜き位置も調整してください。
 
 ```sh
 python3 -m venv tmp/env

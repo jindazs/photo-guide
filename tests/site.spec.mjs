@@ -30,7 +30,7 @@ for (const width of [320,375,390,430,1280]) {
             expect(lines).toBeLessThanOrEqual(1.6)
           }
           const images = page.locator('img')
-          await expect(images).toHaveCount(24)
+          await expect(images).toHaveCount(25)
           for (const img of await images.all()) {
             await img.scrollIntoViewIfNeeded()
             await img.evaluate(i => i.decode())
