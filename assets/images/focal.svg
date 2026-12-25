@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160">
+<rect width="480" height="160" fill="#faedd7"/>
+<path fill="#a2cbb8" d="M120 133L16 32H224ZM360 133L329 32H391Z"/>
+<defs><g id="scene">
+<path stroke="#24584f" stroke-width="26" d="M102 137h36"/>
+<path stroke="#ad472b" stroke-width="24" stroke-linecap="round" d="M46 32h1m73 0h1m73 0h1"/>
+</g></defs><use href="#scene"/><use href="#scene" x="240"/>
+</svg>

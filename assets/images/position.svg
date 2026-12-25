@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160">
+<rect width="480" height="160" fill="#faedd7"/>
+<defs>
+<g id="lane">
+<path stroke="#b69273" stroke-width="2" d="M12 30H228M12 130H228"/>
+<path stroke="#ad472b" stroke-width="8" stroke-dasharray="8" d="M161 30V130"/>
+<circle cx="97" cy="80" r="15" fill="#ad472b"/>
+<path stroke="#ad472b" stroke-width="4" fill="none" d="M115 80h30l-9-9m9 9-9 9"/>
+</g>
+<path id="camera" fill="#24584f" d="M-17-13H8V-6L19-13V13L8 6V13H-17Z"/>
+</defs>
+<use href="#lane"/><use href="#lane" x="240"/>
+<use href="#camera" transform="translate(43 80)"/><use href="#camera" transform="translate(440 80) rotate(180)"/>
+</svg>

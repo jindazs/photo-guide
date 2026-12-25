@@ -1,0 +1,11 @@
+{
+  "name": "保護者のための撮影ガイド",
+  "short_name": "撮影ガイド",
+  "lang": "ja",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf5eb",
+  "theme_color": "#235b50",
+  "icons": [{"src":"assets/icons/camera.svg","sizes":"any","type":"image/svg+xml"}]
+}

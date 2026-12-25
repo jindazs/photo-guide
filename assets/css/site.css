@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light;
+  --paper: #faf5eb;
+  --card: #fffefa;
+  --ink: #303733;
+  --rust: #a63e23;
+  --pine: #235b50;
+  --line: #ded8cd;
+  --tint: #f7e5cd;
+  --pad: clamp(16px, 5vw, 32px);
+  --nav: calc(72px + env(safe-area-inset-bottom));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #1c211f;
+    --card: #292f2c;
+    --ink: #fff5e6;
+    --rust: #ffac89;
+    --pine: #9cdeca;
+    --line: #4a544f;
+    --tint: #47372e;
+  }
+}
+* { box-sizing: border-box }
+html { scroll-padding-bottom: var(--nav) }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.8 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main { max-width: 720px; margin: auto; padding: 32px 14px calc(var(--nav) + 32px) }
+section[data-route=home], section[data-route=checklist] { max-width: 510px; margin: auto }
+h1,h2,h3,p,figure,ul { margin: 0 }
+h1,h2,.message { line-height: 1.48; text-wrap: balance }
+h1 { font-size: clamp(24px, 7vw, 34px); margin-bottom: 18px }
+h2 { display: flex; align-items: baseline; gap: 12px; font-size: 20px; margin: 36px 0 14px }
+h2 span { flex: none; white-space: nowrap; color: var(--rust); font-size: 24px; font-variant-numeric: tabular-nums }
+article,.hero { background: var(--card); padding: var(--pad); border-radius: 22px; border: 1px solid var(--line) }
+article + article { margin-top: 16px }
+article > * + *, details p { margin-top: 14px }
+.message { font-size: clamp(22px, 6vw, 28px); font-weight: bold }
+.tag,summary,#status { font-size: 16px; font-weight: bold; color: var(--rust) }
+.note { color: var(--pine) }
+ul { padding-left: 1.3em }
+li::marker { color: var(--rust) }
+.issue { display: flex; gap: 12px }
+.issue span { font-size: 22px }
+.issue + .issue, label { border-top: 1px solid var(--line); padding-block: 12px }
+summary { background: var(--tint); border-radius: 10px; padding: 10px; cursor: pointer }
+img { display: block; width: 100%; height: auto; border-radius: 12px }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px }
+figcaption { text-align: center; font-weight: bold; margin-top: 6px; color: var(--pine) }
+.photos figure:first-child figcaption { color: var(--rust) }
+@media (max-width: 359px) { .photos { grid-template-columns: 1fr } }
+.hero { background: var(--tint); border: none; text-align: center }
+.hero svg { width: 100%; max-width: 360px; border-radius: 14px; margin-top: 10px }
+.hero h1 { font-size: clamp(29px,8vw,40px); margin: 10px 0 16px }
+.hero p:last-child { text-align: left; max-width: 23em; margin: auto }
+a { color: inherit; text-decoration: none }
+.action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  border-radius: 16px;
+  padding: 10px 20px;
+  margin-top: 16px;
+  background: var(--pine);
+  color: var(--paper);
+}
+.action::after { content: '→'; font-size: 22px }
+.second { background: var(--card); color: var(--pine); box-shadow: inset 0 0 0 2px }
+nav {
+  display: flex;
+  justify-content: center;
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--nav);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+nav a { flex: 1; max-width: 170px; display: grid; justify-items: center; align-content: center; gap: 3px; font-size: 13px; font-weight: bold }
+nav svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round }
+[aria-current] { color: var(--rust); box-shadow: inset 0 3px }
+progress { width: 100%; height: 10px; appearance: none; background: var(--line); border: none; accent-color: var(--rust) }
+progress::-webkit-progress-bar { background: var(--line) }
+progress::-webkit-progress-value { background: var(--rust) }
+#reading { position: fixed; inset: 0 0 auto; height: 6px }
+#count { display: block; margin: 10px 0 20px }
+label { display: flex; gap: 12px; align-items: center; cursor: pointer }
+input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--pine) }
+label:has(:checked) { color: var(--pine); font-weight: bold }
+button { display: block; margin: 14px auto; font: inherit; padding: 8px; background: none; border: none; text-decoration: underline; cursor: pointer }
+button:enabled { color: var(--rust) }
+button:disabled { color: var(--ink); opacity: .65; cursor: default }
+.message { word-break: auto-phrase }
+@media (min-width: 420px) and (max-height: 880px) {
+  .hero { padding-block: 18px }
+  .hero svg { max-width: 300px }
+  .hero h1 { font-size: 32px }
+}

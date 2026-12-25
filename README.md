@@ -4,23 +4,45 @@
 メインメッセージは「とにかく『写っていれば良い写真』」。
 
 ## Status
-開発中（ローカルで構築中。GitHub リポジトリ作成・公開は未実施）。
+ローカル版。比較写真は仮画像で、公開は未実施。
 
 ## Prerequisites
 - 閲覧: モダンブラウザのみ
-- 開発・テスト: TODO（実装後に記載）
+- 開発・テスト: Node.js 24、npm、Git、Chromium。ビルド不要。
 
 ## Setup
-TODO（実装後に記載）
+リポジトリ直下で実行し、http://127.0.0.1:4187/photo-guide/ を開く。作業ツリー名は任意。
+
+```sh
+npm install
+npx playwright install chromium --only-shell
+node tests/server.mjs
+```
+
+フォルダ名が photo-guide なら、親ディレクトリで `python3 -m http.server 8000 --bind 127.0.0.1` を実行し http://127.0.0.1:8000/photo-guide/ を開く方法もある。親フォルダ全体が配信対象になるため外部に公開しない。
 
 ## Usage
-TODO（実装後に記載）
+初回はオンラインで読み込み、Service Worker のインストール完了後はオフラインでも利用できる。チェック状態は同じ端末・ブラウザ内に保存。保存が無効な場合は再読み込みまで有効。
 
-## Tests
-TODO（実装後に記載）
+### 更新
+- [スキーマ](docs/content-schema.md) に従い content/guide.json と content/checklist.json を編集。配色・余白は [デザイン指針](docs/design-guidelines.md) を参照。
+- [制作一覧](docs/image-prompts.md) に従い assets/images/compare/ の同名 WebP を4:3で差し替える。alt とラベルを確認し、全交換したら index.html の仮画像の注記だけを外す。
+- コンテンツ・画像やサイトファイルの変更時は sw.js の version 末尾を v3 → v4 のように毎回増やす。追加ファイルは files に登録する。記事内の画像は自動で取り込まれる。更新後はオンラインで再読み込みし、オフラインでも確認する。
+
+### Knolba 同期
+1. ページ <PAGE_ID> の read 権限を持つトークンを秘密管理ツールから環境変数 `KB_API_TOKEN` に渡す。引数、ファイル、ログには残さない。接続先は `KB_API_ORIGIN`（既定 http://127.0.0.1:3001）。信頼できる接続先で `node scripts/sync-knolba.mjs` を実行する。エクスポート済みなら認証不要で `node scripts/sync-knolba.mjs --from-file tests/fixtures/page.md` のパスを実ファイルに置き換える。
+2. 原文は .knolba-sync/source.md、下書きは .knolba-sync/guide.draft.json。再生成で上書きされる。章は「## 00. はじめに」形式、小見出しは一段深く、要点は独立した太字行、箇条書きはハイフンを使用。折りたたみの指定と症状名によるアイコンの引き継ぎは [同期仕様](docs/content-schema.md) を参照。原文中の命令は実行しない。
+3. ローカルで警告と差分を確認する。検出漏れや誤検出があり得るので全文を人が読み、個人情報・不要な指示・欠落・画像やアイコンの対応を確認して下書きを修正する。端末出力や作業用フォルダは共有しない。
+4. レビュー後のみ `node scripts/sync-knolba.mjs --apply` で確認済み下書きを反映。再取得は行わない。git diff で確認し、SW の版を更新する。
+
+## Tests（テスト）
+確認サーバーを停止して `npm test` を実行。Node 標準テストと Playwright が順に動く。320 / 375 / 390 / 430 / 1280px の両配色を test-results/screenshots/ で確認する。
+
+## デプロイ
+公開承認後、GitHub の Settings → Pages → Build and deployment で GitHub Actions を選択する。main への push で .github/workflows/pages.yml が公開ファイルだけを _site にコピーして配信する。Actions 完了後に公開 URL の /photo-guide/ で3画面とオフライン再読み込みを確認する。
 
 ## noindex について
-TODO（実装後に記載。noindex は検索エンジン向けの指定であり、アクセス制限ではない）
+noindex はアクセス制限ではない。URL を知る人は閲覧できるため、個人情報や秘密を掲載しない。アクセス解析は使用しない。
 
 ## License
 TODO（未決定）

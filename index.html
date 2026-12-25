@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>保護者のための撮影ガイド</title>
+  <link rel="icon" href="assets/icons/camera.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body>
+  <progress id="reading" aria-label="ガイドの読了率" value="0" hidden></progress>
+  <main>
+    <section data-route="home">
+      <div class="hero">
+        <p class="tag">保護者のための撮影ガイド</p>
+        <svg viewBox="0 0 320 144" role="img" aria-label="運動場とカメラのイラスト">
+          <circle cx="231" cy="48" r="37" fill="#ffc15d"/>
+          <path fill="#fffaf0" d="M37 50q2-14 16-11a19 19 0 0 1 36 4q16-2 17 10H37"/>
+          <path fill="#80aa8a" d="M0 113Q50 56 119 92T241 86Q288 59 320 100v44H0"/>
+          <path fill="#df8054" d="M0 128Q188 82 320 120v24H0"/>
+          <path stroke="#fff4dd" stroke-width="3" fill="none" d="M0 138Q188 92 320 130"/>
+          <g transform="rotate(-9 160 80)">
+            <rect x="100" y="46" width="30" height="14" rx="4" fill="#243f3d"/>
+            <path fill="#fff8e4" stroke="#243f3d" stroke-width="5" d="M92 54h44l8-17h39l9 17h36v74H92Z"/>
+            <path fill="#285754" d="M94 75h132v44H94Z"/>
+            <circle cx="162" cy="90" r="37" fill="#fff8e4" stroke="#243f3d" stroke-width="5"/>
+            <circle cx="162" cy="90" r="27" fill="#243f3d"/>
+            <circle cx="155" cy="82" r="9" fill="#94cabb"/>
+            <circle cx="213" cy="65" r="5" fill="#b14629"/>
+          </g>
+          <path stroke="#b14629" stroke-linecap="round" stroke-width="4" d="M88 37l-7-10m17 6-1-12m-17 26-11-3"/>
+        </svg>
+        <h1>とにかく<br>「写っていれば<br>良い写真」。</h1>
+        <p>カメラに慣れていなくても大丈夫。<br>子どもたちの思い出を撮り逃さないためのコツを集めました。</p>
+      </div>
+      <a class="action" href="#guide">撮影ガイドを読む</a>
+      <a class="action second" href="#checklist">撮影前チェックリスト</a>
+    </section>
+    <section data-route="guide" hidden>
+      <h1>撮影ガイド</h1>
+      <p class="note">解説用の画像は AI 生成（または加工）によるイメージです。現在は仮画像を使用しています。</p>
+      <div id="chapters"></div>
+      <a class="action" href="#checklist">撮影前チェックリスト</a>
+    </section>
+    <section data-route="checklist" hidden>
+      <h1>撮影前チェックリスト</h1>
+      <article>
+        <strong id="status" role="status"></strong>
+        <progress id="count" aria-label="準備の進捗"></progress>
+        <div id="tasks"></div>
+      </article>
+      <button id="reset">チェックをリセット</button>
+    </section>
+    <p id="error" role="alert" hidden>読み込めませんでした。接続を確認して再読み込みしてください。</p>
+  </main>
+  <nav aria-label="メイン">
+    <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>ホーム</a>
+    <a href="#guide"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>ガイド</a>
+    <a href="#checklist"><svg viewBox="0 0 24 24"><path d="M4 3H20V21H4ZM8 12L11 15L17 8"/></svg>チェックリスト</a>
+  </nav>
+</body>
+</html>
