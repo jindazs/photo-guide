@@ -48,12 +48,12 @@
           [
             {
               "src": "assets/images/compare/position-a.webp",
-              "alt": "走る児童の後ろ姿",
+              "alt": "白線の間をゴールへ走る児童の後ろ姿",
               "label": "後ろから"
             },
             {
               "src": "assets/images/compare/position-b.webp",
-              "alt": "ゴール方向から撮った児童の表情",
+              "alt": "ゴールテープの向こうから正面に捉えた児童の笑顔",
               "label": "正面から"
             }
           ]
@@ -82,12 +82,12 @@
           [
             {
               "src": "assets/images/compare/focal-a.webp",
-              "alt": "広角で撮影した運動場全体",
+              "alt": "広角で校庭全体が入り、走者が中央に小さく写った写真",
               "label": "広角"
             },
             {
               "src": "assets/images/compare/focal-b.webp",
-              "alt": "望遠で大きく写した児童",
+              "alt": "望遠で黄色いバトンを持つ走者を大きく捉えた写真",
               "label": "望遠"
             }
           ]
@@ -111,12 +111,12 @@
           [
             {
               "src": "assets/images/compare/framing-a.webp",
-              "alt": "頭や体が意図せず見切れた写真",
+              "alt": "伸ばした腕と顔が画面の上端で切れた写真",
               "label": "見切れ"
             },
             {
               "src": "assets/images/compare/framing-b.webp",
-              "alt": "少し余裕を持たせた写真",
+              "alt": "両手を広げた児童の全身と周囲に余白がある写真",
               "label": "余白あり"
             }
           ]
@@ -143,24 +143,24 @@
           [
             {
               "src": "assets/images/compare/motion-a.webp",
-              "alt": "背景は鮮明だが児童がブレている",
+              "alt": "フェンスと白線は鮮明で、右に走る児童だけが横にブレた写真",
               "label": "被写体ブレ"
             },
             {
               "src": "assets/images/compare/motion-b.webp",
-              "alt": "児童の動きが止まっている",
+              "alt": "右に走る児童の横顔や足元まで鮮明な写真",
               "label": "動きが止まる"
             }
           ],
           [
             {
               "src": "assets/images/compare/shake-a.webp",
-              "alt": "画面全体がブレている",
+              "alt": "黄色い旗を振る児童も校舎も斜めにブレた写真",
               "label": "手ブレ"
             },
             {
               "src": "assets/images/compare/shake-b.webp",
-              "alt": "画面全体が鮮明",
+              "alt": "黄色い旗を振る児童と背景の校舎が鮮明な写真",
               "label": "全体くっきり"
             }
           ]
@@ -185,12 +185,12 @@
           [
             {
               "src": "assets/images/compare/posture-a.webp",
-              "alt": "脇を開いて構えている",
+              "alt": "両肘を横に張り、カメラ本体を両手で持つ保護者",
               "label": "脇が開く"
             },
             {
               "src": "assets/images/compare/posture-b.webp",
-              "alt": "脇を閉じて左手で支えている",
+              "alt": "脇を締め、望遠レンズを左手で下から支える保護者",
               "label": "脇を閉じる"
             }
           ]
@@ -208,12 +208,12 @@
           [
             {
               "src": "assets/images/compare/focus-a.webp",
-              "alt": "背景にピントが合っている",
+              "alt": "校舎の窓枠は鮮明で手前の児童の顔がぼけた写真",
               "label": "背景に合う"
             },
             {
               "src": "assets/images/compare/focus-b.webp",
-              "alt": "児童にピントが合っている",
+              "alt": "赤い帽子の児童の笑顔にピントが合った写真",
               "label": "児童に合う"
             }
           ]
@@ -230,12 +230,12 @@
           [
             {
               "src": "assets/images/compare/noise-a.webp",
-              "alt": "ざらつきのある写真",
+              "alt": "体育館で応援する児童の顔や白い服が暗くざらついた写真",
               "label": "ノイズ多め"
             },
             {
               "src": "assets/images/compare/noise-b.webp",
-              "alt": "ノイズの少ない写真",
+              "alt": "体育館で応援する児童の横顔が明るく滑らかな写真",
               "label": "ノイズ少なめ"
             }
           ]
@@ -299,12 +299,12 @@
           [
             {
               "src": "assets/images/compare/height-a.webp",
-              "alt": "大人の目線から見下ろした写真",
+              "alt": "青いボールを持つ児童を見下ろし、帽子で目が隠れた写真",
               "label": "大人の目線"
             },
             {
               "src": "assets/images/compare/height-b.webp",
-              "alt": "児童の目線の高さの写真",
+              "alt": "青いボールを持つ児童と目線を合わせて撮った笑顔",
               "label": "児童の目線"
             }
           ]
@@ -328,12 +328,12 @@
           [
             {
               "src": "assets/images/compare/background-a.webp",
-              "alt": "児童だけが写った写真",
+              "alt": "綱を引く児童一人の表情と手元を大きく写した写真",
               "label": "児童だけ"
             },
             {
               "src": "assets/images/compare/background-b.webp",
-              "alt": "児童と周囲の風景が写った写真",
+              "alt": "綱を引く仲間や三角旗、校舎まで写した運動会の風景",
               "label": "背景も一緒に"
             }
           ]
@@ -349,12 +349,12 @@
           [
             {
               "src": "assets/images/compare/group-a.webp",
-              "alt": "広角で画面端まで人がいる",
+              "alt": "横一列の児童6人が画面の両端まで詰まった集合写真",
               "label": "端までいっぱい"
             },
             {
               "src": "assets/images/compare/group-b.webp",
-              "alt": "画面端に余裕がある自然な写真",
+              "alt": "児童6人の左右と上下に余白を取った集合写真",
               "label": "両端に余白"
             }
           ]

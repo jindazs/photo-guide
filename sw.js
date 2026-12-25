@@ -1,5 +1,5 @@
 const prefix = 'photo-guide-' + self.registration.scope + '-'
-const version = prefix + 'v5'
+const version = prefix + 'v6'
 const guide = 'content/guide.json'
 const files = [
   './', 'index.html', 'manifest.json', 'assets/icons/camera.svg',

@@ -46,3 +46,13 @@ noindex はアクセス制限ではない。URL を知る人は閲覧できる�
 
 ## License
 TODO（未決定）
+
+## 比較写真の再作成
+
+[制作記録](docs/image-prompts.md)に従い、生成した原画17枚を tmp/ に配置してリポジトリ直下で実行します。公開用の WebP 22枚を上書きします。原画が変わった場合は scripts/compare.py のマスクと切り抜き位置も調整してください。
+
+```sh
+python3 -m venv tmp/env
+tmp/env/bin/python -m pip install Pillow==13.0.0 numpy==2.4.6
+tmp/env/bin/python scripts/compare.py
+```
