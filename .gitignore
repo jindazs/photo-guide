@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / test tooling
+node_modules/
+test-results/
+playwright-report/
+.cache/
+
+# Knolba sync staging (raw page text may contain personal data; review before promoting)
+.knolba-sync/
+
+# Raw image generation outputs (only reviewed WebP files under assets/images are committed)
+tmp/
